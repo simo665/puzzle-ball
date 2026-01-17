@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://ck5ubncg08xfc"]
+
+[ext_resource type="Texture2D" uid="uid://lri3w70nl28b" path="res://assets/Background/Brown.png" id="1_bl13t"]
+[ext_resource type="PackedScene" uid="uid://ckky2h3avnsrp" path="res://entities/player.tscn" id="2_iyx0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74lek"]
+
+[node name="test" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(543, 415.00003)
+scale = Vector2(8.716997, -1.2278962)
+
+[node name="Brown" type="Sprite2D" parent="StaticBody2D"]
+texture = ExtResource("1_bl13t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+scale = Vector2(3.21, 3.21)
+shape = SubResource("RectangleShape2D_74lek")
+
+[node name="player" parent="." instance=ExtResource("2_iyx0m")]
+position = Vector2(498, 347)
+jump_force = 325
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+zoom = Vector2(1.25, 1.25)
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
